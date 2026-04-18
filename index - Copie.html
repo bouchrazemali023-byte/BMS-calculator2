@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>حاسبة BMI المتطورة</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(to right, #667eea, #764ba2);
+    color: white;
+}
+
+.container {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 20px;
+    width: 320px;
+    margin: 50px auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+input {
+    width: 80%;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 20px;
+    background: #6c5ce7;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #4834d4;
+}
+
+#result {
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+/* الدمية */
+#avatar {
+    margin: 20px auto;
+    width: 120px;
+    transition: 0.5s;
+}
+
+.head {
+    width: 50px;
+    height: 50px;
+    background: #f1c27d;
+    border-radius: 50%;
+    margin: auto;
+}
+
+.body {
+    width: 80px;
+    height: 120px;
+    background: #00b894;
+    margin: auto;
+    border-radius: 20px;
+    transition: 0.5s;
+}
+
+/* حركة بسيطة */
+@keyframes bounce {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+}
+
+#avatar {
+    animation: bounce 1s infinite;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>حاسبة BMI الذكية</h2>
+
+    <input type="number" id="height" placeholder="الطول (سم)">
+    <input type="number" id="weight" placeholder="الوزن (كغ)">
+    
+    <button onclick="calculateBMI()">احسب</button>
+
+    <div id="result"></div>
+
+    <div id="avatar">
+        <div class="head"></div>
+        <div class="body"></div>
+    </div>
+</div>
+
+<script>
+function calculateBMI() {
+    let h = document.getElementById("height").value / 100;
+    let w = document.getElementById("weight").value;
+
+    let result = document.getElementById("result");
+    let body = document.querySelector(".body");
+
+    if (!h || !w) {
+        result.innerHTML = "دخل القيم أولاً!";
+        return;
+    }
+
+    let bmi = w / (h * h);
+    let status = "";
+
+    if (bmi < 18.5) {
+        status = "نحيف";
+        body.style.width = "60px";
+        body.style.background = "#74b9ff";
+    } 
+    else if (bmi < 25) {
+        status = "طبيعي";
+        body.style.width = "80px";
+        body.style.background = "#00b894";
+    } 
+    else {
+        status = "سمين";
+        body.style.width = "110px";
+        body.style.background = "#d63031";
+    }
+
+    result.innerHTML = "BMI = " + bmi.toFixed(2) + "<br>" + status;
+}
+</script>
+
+</body>
+</html>
